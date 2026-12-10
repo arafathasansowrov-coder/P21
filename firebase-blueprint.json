@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account, role, preferences, and authoritative stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "username": { "type": "string", "description": "Display username (2-20 chars)" },
+        "avatar": { "type": "string", "description": "Selected avatar emoji/badge" },
+        "role": { "type": "string", "enum": ["player", "admin"], "description": "Account role" },
+        "rating": { "type": "integer", "description": "ELO rating (min 100)" },
+        "gamesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "bestWord": { "type": "string" },
+        "bestWordScore": { "type": "integer" },
+        "soundEnabled": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "username", "avatar", "role", "rating", "gamesPlayed", "wins", "losses", "draws", "bestWord", "bestWordScore", "soundEnabled", "suspended", "createdAt", "updatedAt"]
+    },
+    "AppliedMatchMarker": {
+      "title": "AppliedMatchMarker",
+      "description": "Idempotency marker recording that a user applied their ELO delta for a completed match.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "matchId": { "type": "string" },
+        "delta": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "matchId", "delta", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly visible profile for leaderboards, matchmaking, and friend search.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "lowercaseUsername": { "type": "string" },
+        "avatar": { "type": "string" },
+        "rating": { "type": "integer" },
+        "gamesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "bestWord": { "type": "string" },
+        "bestWordScore": { "type": "integer" },
+        "suspended": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "lowercaseUsername", "avatar", "rating", "gamesPlayed", "wins", "losses", "draws", "bestWord", "bestWordScore", "suspended", "updatedAt"]
+    },
+    "RoomCodeIndex": {
+      "title": "RoomCodeIndex",
+      "description": "Lookup index mapping a 6-character room code to a match ID.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "allowSpectators": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "creatorId", "visibility", "allowSpectators", "createdAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "P-21 match state, board cells, participants, scores, and outcome.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "allowSpectators": { "type": "boolean" },
+        "rows": { "type": "integer" },
+        "cols": { "type": "integer" },
+        "boardCells": { "type": "array" },
+        "playerIds": { "type": "array" },
+        "playerNames": { "type": "object" },
+        "playerAvatars": { "type": "object" },
+        "playerRatings": { "type": "object" },
+        "spectatorIds": { "type": "array" },
+        "scores": { "type": "object" },
+        "currentTurnPlayerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["waiting", "active", "completed"] },
+        "winnerId": { "type": "string" },
+        "drawResult": { "type": "boolean" },
+        "endReason": { "type": "string" },
+        "endOfferBy": { "type": "string" },
+        "turnTimerSec": { "type": "integer" },
+        "turnStartedAtMs": { "type": "integer" },
+        "vsBot": { "type": "boolean" },
+        "moveCount": { "type": "integer" },
+        "usedWords": { "type": "array" },
+        "processedMoveIds": { "type": "array" },
+        "ratingDeltas": { "type": "object" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "visibility", "allowSpectators", "rows", "cols", "boardCells", "playerIds", "playerNames", "playerAvatars", "playerRatings", "spectatorIds", "scores", "currentTurnPlayerId", "status", "drawResult", "turnTimerSec", "turnStartedAtMs", "vsBot", "moveCount", "usedWords", "processedMoveIds", "ratingDeltas", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Move": {
+      "title": "Move",
+      "description": "Immutable record of a validated word placement in a match.",
+      "type": "object",
+      "properties": {
+        "moveNumber": { "type": "integer" },
+        "playerId": { "type": "string" },
+        "word": { "type": "string" },
+        "startRow": { "type": "integer" },
+        "startCol": { "type": "integer" },
+        "direction": { "type": "string", "enum": ["H", "V"] },
+        "pointsEarned": { "type": "integer" },
+        "basePoints": { "type": "integer" },
+        "intersectionBonus": { "type": "integer" },
+        "lengthBonus": { "type": "integer" },
+        "formationBonus": { "type": "integer" },
+        "formedWords": { "type": "array" },
+        "clientMoveId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "playerIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["moveNumber", "playerId", "word", "startRow", "startCol", "direction", "pointsEarned", "basePoints", "intersectionBonus", "lengthBonus", "formationBonus", "formedWords", "visibility", "playerIds", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Social friend request and accepted connection between two players.",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string" },
+        "addresseeId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "requesterName": { "type": "string" },
+        "requesterAvatar": { "type": "string" },
+        "addresseeName": { "type": "string" },
+        "addresseeAvatar": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterId", "addresseeId", "participantIds", "requesterName", "requesterAvatar", "addresseeName", "addresseeAvatar", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification entry for friend requests and match events.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "refId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "senderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "message", "read", "senderId", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Global announcement published by an admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "authorId": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "authorId", "active", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Player moderation report submitted by a user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetUsername", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user account, role, preferences, and stats."
+    },
+    "/users/{userId}/appliedMatches/{matchId}": {
+      "schema": { "$ref": "#/entities/AppliedMatchMarker" },
+      "description": "Tracks ELO rating updates already applied by the user."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User inbox notifications."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public leaderboard and player search profiles."
+    },
+    "/roomCodes/{roomCode}": {
+      "schema": { "$ref": "#/entities/RoomCodeIndex" },
+      "description": "Direct lookup from 6-char room code to matchId."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Active and completed P-21 matches."
+    },
+    "/matches/{matchId}/moves/{moveId}": {
+      "schema": { "$ref": "#/entities/Move" },
+      "description": "Immutable move log for step-by-step replay."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friendships and pending requests."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global announcements from admins."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Player moderation reports."
+    }
+  }
+}

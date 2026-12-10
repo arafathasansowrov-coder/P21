@@ -1,0 +1,14 @@
+{
+  "name": "p21-firebase",
+  "version": "1.0.0",
+  "description": "P-21 Multiplayer Word Strategy Game (Firebase Edition + Local Authoritative Server)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/engine.test.js tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

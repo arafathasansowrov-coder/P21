@@ -1,0 +1,6 @@
+{
+  "name": "P-21",
+  "description": "Multiplayer English word strategy game with authoritative board validation, live ghost preview, ELO leaderboards, LexiconBot solo mode, and step-by-step replay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

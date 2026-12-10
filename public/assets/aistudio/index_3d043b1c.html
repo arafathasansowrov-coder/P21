@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B132B" />
+  <title>P-21 — Multiplayer Word Strategy</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="top-bar" id="topBar" style="display:none;">
+      <div class="brand" data-nav="home">
+        <span class="brand-badge">P-21</span>
+        <span class="brand-sub">Word Strategy</span>
+      </div>
+      <nav class="top-nav" id="topNav">
+        <button class="nav-btn" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="lobby">Lobby</button>
+        <button class="nav-btn" data-nav="leaderboard">Ranks</button>
+        <button class="nav-btn" data-nav="history">History</button>
+        <button class="nav-btn" data-nav="friends">Friends</button>
+        <button class="nav-btn" data-nav="rules">Rules</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound">🔊</button>
+        <button class="icon-btn" data-nav="notifications" title="Notifications">
+          🔔 <span class="badge-dot" id="notifBadge" style="display:none;">0</span>
+        </button>
+        <button class="user-pill" data-nav="profile" id="headerUserPill">
+          <span id="headerAvatar">♟️</span>
+          <span id="headerUsername">Player</span>
+          <span class="rating-chip" id="headerRating">1200</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainView" class="main-view"></main>
+
+    <nav class="mobile-bar" id="mobileBar" style="display:none;">
+      <button data-nav="home">🏠<span>Home</span></button>
+      <button data-nav="lobby">⚔️<span>Play</span></button>
+      <button data-nav="leaderboard">🏆<span>Ranks</span></button>
+      <button data-nav="friends">👥<span>Friends</span></button>
+      <button data-nav="settings">⚙️<span>More</span></button>
+    </nav>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/js/firebase-config.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
