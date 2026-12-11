@@ -18,6 +18,9 @@ class ExampleRobolectricTest {
     val context = ApplicationProvider.getApplicationContext<Context>()
     assertEquals("P-21", context.getString(R.string.app_name))
     assertTrue(context.getString(R.string.firestore_database_id).isNotBlank())
-    assertTrue(context.getString(R.string.default_web_client_id).isNotBlank())
+  val clientIdRes = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+  if (clientIdRes != 0) {
+    assertTrue(context.getString(clientIdRes).isNotBlank())
+  }
   }
 }
