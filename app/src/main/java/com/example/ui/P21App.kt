@@ -170,11 +170,13 @@ private val OFFLINE_BOTTOM_ITEMS = listOf(
   ArenaNavItem(GuestScreen.HISTORY, "History", Icons.Default.History, "arena_nav_history"),
   ArenaNavItem(GuestScreen.SETTINGS, "Settings", Icons.Default.Settings, "arena_nav_settings")
 )
+private fun safeFirebaseAuth(): FirebaseAuth? = try { Firebase.auth } catch (_: Exception) { null }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun P21Root(auth: FirebaseAuth = Firebase.auth) {
-  val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
+fun P21Root(auth: FirebaseAuth? = remember { safeFirebaseAuth() }) {
+  val authFlow = remember(auth) { auth?.authStateFlow() ?: kotlinx.coroutines.flow.flowOf(null) }
+  val currentUser by authFlow.collectAsStateWithLifecycle(initialValue = auth?.currentUser)
   var guestScreen by remember { mutableStateOf(GuestScreen.DASHBOARD) }
   var replayReturnScreen by remember { mutableStateOf(GuestScreen.SUMMARY) }
 
