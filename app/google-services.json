@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1004066507863",
+    "project_id": "studio-481172547-9f798",
+    "storage_bucket": "studio-481172547-9f798.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1004066507863:android:7493e3d251d162c5b26712",
+        "android_client_info": {
+          "package_name": "com.aistudio.p21wordstrategy.kxmpzq"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1004066507863-8shfqvjb35er3j8ltrfegaak99uarcsq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAilCbYp5OK9eErbR3jutJ2BryzEjHrvco"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1004066507863-8shfqvjb35er3j8ltrfegaak99uarcsq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
